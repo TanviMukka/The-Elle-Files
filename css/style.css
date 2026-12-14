@@ -1,0 +1,34 @@
+:root {
+    /* Main Colors (Theme) */
+    --hot-pink: #F05A9D;
+    --light-pink: #F9DCE9;
+    --cream: #f6ece6;
+    --burgundy: #54243A;
+    --gold: #D7B56D;
+
+    /* Fonts (Typography) */
+    --heading-font: "Bodoni Moda", serif;
+    --body-font: "DM Sans", sans-serif;
+
+    /* Layout (Sizing) */
+    --page-width: 1200px;
+}
+
+body {
+    background-color: var(--cream);
+    font-family: var(--body-font);
+}
+
+section {
+    padding-block: 80px;
+}
+
+#heading {
+    font-family: var(--heading-font);
+    font-size: clamp(8rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    text-align: left;
+    word-spacing: 100vw;
+    padding: 30px;
+}
