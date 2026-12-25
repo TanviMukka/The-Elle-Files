@@ -9,6 +9,7 @@
     /* Fonts (Typography) */
     --heading-font: "Bodoni Moda", serif;
     --body-font: "DM Sans", sans-serif;
+    --case-font: Georgia, "Times New Roman", serif;
 
     /* Layout (Sizing) */
     --page-width: 1200px;
@@ -78,17 +79,25 @@ section {
 }
 
 .hero-section {
+    position: relative;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
     gap: clamp(2rem, 6vw, 6rem);
     max-width: 1400px;
     margin: 0 auto;
-    padding: 40px 48px;
+    padding: 32px 48px 0;
+}
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    flex: 0 0 auto;
 }
 
 #heading {
-    flex: 0 0 auto;
     font-family: var(--heading-font);
     font-size: clamp(5.5rem, 11vw, 10.5rem);
     line-height: 0.92;
@@ -100,6 +109,19 @@ section {
 
 #heading span {
     display: block;
+}
+
+.hero-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background-color: var(--hot-pink);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .home-background {
@@ -129,12 +151,118 @@ section {
     mask-composite: intersect;
 }
 
+.scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: fit-content;
+    max-width: 1400px;
+    margin: 4px auto 32px;
+    color: rgba(84, 36, 58, 0.72);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    /* AI-generated code for the Scroll text to be animated */
+    animation: scroll-bob 2.2s ease-in-out infinite;
+}
+
+/* AI-generated code for the Scroll text to be animated */
+@keyframes scroll-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
 .featured-case-outer {
     display: flex;
     position: relative;
     align-items: center;
-    gap: 20px;
-    margin: 16px auto;
+    gap: 32px;
+    max-width: 1140px;
+    margin: 40px auto;
+    padding: 40px 36px 32px;
     background-color: var(--cream);
-    border-top: 1px solid #54243A;
+    border-radius: 10px;
+    box-shadow: 0px 8px 24px rgba(84, 36, 58, 0.12);
+}
+
+#paper-clip {
+    position: absolute;
+    top: -22px;
+    left: 18px;
+    width: 42px;
+    z-index: 3;
+    transform: rotate(140deg);
+    pointer-events: none;
+}
+
+.featured-case-badge {
+    position: absolute;
+    top: 8px;
+    left: 74px;
+    margin: 0;
+    padding: 4px 10px;
+    background-color: var(--light-pink);
+    color: var(--burgundy);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+
+#featured-case-image {
+    flex: 0 0 250px;
+    width: 250px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    /* Found online on how to add a certain kind of border */
+    border: 3px solid #ffffff;
+    outline: 1px solid rgba(84, 36, 58, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.featured-case-details {
+    flex: 1;
+    min-width: 0;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#featured-case-name {
+    margin: 0;
+    font-family: var(--case-font);
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--burgundy);
+}
+
+#featured-case-year {
+    margin: 2px 0 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(84, 36, 58, 0.72);
+}
+
+#featured-case-desc {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--burgundy);
+}
+
+#featured-case-explore-link {
+    align-self: flex-start;
+    color: var(--burgundy);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 500;
 }
